@@ -106,8 +106,6 @@ namespace Star_Simulation
                 for (int i = 0; i < AsteroidBeltsOrbitalHeights.Length; i++)
                 {
                     MinMax<double> AstBeltRadius = AsteroidBeltsOrbitalHeights[i];
-                    if (Logging_ObjectGeneration.Force || (Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.AsteroidBelt)) ConsoleLog($"Asteroid Belt: AstBeltRadius: {AstBeltRadius.ToString()} ({(AstBeltRadius / MinMaxAU).ToString()} AU)");
-                    if (Logging_ObjectGeneration.Force ||(Logging_ObjectGeneration.File && Logging_ObjectGeneration.PlacingTrysFile)) LogWrite($"Asteroid Belt: AstBeltRadius: {AstBeltRadius.ToString()} ({(AstBeltRadius / MinMaxAU).ToString()} AU)");
                     if (SOIPE_RANGE.Min >= AstBeltRadius.Min && SOIPE_RANGE.Max <= AstBeltRadius.Max) { validOrbit = false; break; }
                     else if (SOIAP_RANGE.Min >= AstBeltRadius.Min && SOIAP_RANGE.Max <= AstBeltRadius.Max) { validOrbit = false; break; }
                     else { validOrbit = true; }
