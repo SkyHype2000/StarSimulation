@@ -36,8 +36,8 @@ namespace Star_Simulation
             string id = $"{StarParent.ID}-{ObjectNumber:X2}";
             dwarfPlanet.ID = id;
 
-            if (Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.DwarfPlanet) ConsoleLog($"Generating the Dwarf Planet {id} \"{name}\" of {StarParent.ID} \"{StarParent.Name}\" with the seed {seed.seed}.");
-            if (Logging_ObjectGeneration.File && Logging_ObjectGeneration.DwarfPlanetFile) LogWrite($"Generating the Dwarf Planet {id} \"{name}\" of {StarParent.ID} \"{StarParent.Name}\" with the seed {seed.seed}.");
+            if ((Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.DwarfPlanet) || Logging_ObjectGeneration.Force) ConsoleLog($"Generating the Dwarf Planet {id} \"{name}\" of {StarParent.ID} \"{StarParent.Name}\" with the seed {seed.seed}.");
+            if ((Logging_ObjectGeneration.File && Logging_ObjectGeneration.DwarfPlanetFile) || Logging_ObjectGeneration.ForceFile) LogWrite($"Generating the Dwarf Planet {id} \"{name}\" of {StarParent.ID} \"{StarParent.Name}\" with the seed {seed.seed}.");
 
             int beltNum = seed.Next(AsteroidBeltsOrbitalRadius.Length);
             MinMax<double> beltRange = AsteroidBeltsOrbitalRadius[beltNum];
@@ -59,8 +59,8 @@ namespace Star_Simulation
             }
             MinMax<double> orbitalRange = new MinMax<double>(PeriapsisRadius, ApoapsisRadius);
 
-            if (Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.DwarfPlanet) ConsoleLog($"Dwarf Planet {name} from {StarParent.Name} Attemps:{trys} - AstBelt:{beltRange.Floor()} m DwarfPlanetOrbit:{orbitalRange.Floor()} m");
-            if (Logging_ObjectGeneration.File && Logging_ObjectGeneration.DwarfPlanetFile) LogWrite($"Dwarf Planet {name} from {StarParent.Name} Attemps:{trys} - AstBelt:{beltRange.Floor()} m DwarfPlanetOrbit:{orbitalRange.Floor()} m");
+            if ((Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.DwarfPlanet) || Logging_ObjectGeneration.Force) ConsoleLog($"Dwarf Planet {name} from {StarParent.Name} Attemps:{trys} - AstBelt:{beltRange.Floor()} m DwarfPlanetOrbit:{orbitalRange.Floor()} m");
+            if ((Logging_ObjectGeneration.File && Logging_ObjectGeneration.DwarfPlanetFile) || Logging_ObjectGeneration.ForceFile) LogWrite($"Dwarf Planet {name} from {StarParent.Name} Attemps:{trys} - AstBelt:{beltRange.Floor()} m DwarfPlanetOrbit:{orbitalRange.Floor()} m");
 
             double radius = seed.Next(GC_SpaceRock.RangeProtoPlanetRadius);
             dwarfPlanet.Radius = radius;
@@ -71,8 +71,8 @@ namespace Star_Simulation
             //double mass = CalculateBasicSphereMass(radius, EarthDensity);
             double mass = CalculatePlanetMass(composition, radius);
             dwarfPlanet.Mass = mass;
-            if (Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.DwarfPlanet) ConsoleLog($"Mass:                   {mass} kg");
-            if (Logging_ObjectGeneration.File && Logging_ObjectGeneration.DwarfPlanetFile) LogWrite($"Mass:                   {mass} kg");
+            if ((Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.DwarfPlanet) || Logging_ObjectGeneration.Force) ConsoleLog($"Mass:                   {mass} kg");
+            if ((Logging_ObjectGeneration.File && Logging_ObjectGeneration.DwarfPlanetFile) || Logging_ObjectGeneration.ForceFile) LogWrite($"Mass:                   {mass} kg");
 
             double orbitalPeriod = OrbitalCalculation.OrbitalPeriod_WithApPe(PeriapsisSpeed, PeriapsisRadius, (double)StarParent.Mass);
             float albedo = seed.Next(0.4f, 0.1f);
@@ -108,8 +108,8 @@ namespace Star_Simulation
             dwarfPlanet.Moons = [];
             dwarfPlanet.Seed = seed.seed;
 
-            if (Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.DwarfPlanet) ConsoleLog($"Generated Dwarf Planet {name} from \"{StarParent.Name}\"({StarParent.ID})");
-            if (Logging_ObjectGeneration.File && Logging_ObjectGeneration.DwarfPlanetFile) LogWrite($"Generated Dwarf Planet {name} from \"{StarParent.Name}\"({StarParent.ID})");
+            if ((Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.DwarfPlanet) || Logging_ObjectGeneration.Force) ConsoleLog($"Generated Dwarf Planet {name} from \"{StarParent.Name}\"({StarParent.ID})");
+            if ((Logging_ObjectGeneration.File && Logging_ObjectGeneration.DwarfPlanetFile) || Logging_ObjectGeneration.ForceFile) LogWrite($"Generated Dwarf Planet {name} from \"{StarParent.Name}\"({StarParent.ID})");
 
             return ReturnDwarfPlanetInformation(dwarfPlanet);
             throw new NotImplementedException();

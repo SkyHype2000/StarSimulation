@@ -204,8 +204,8 @@ namespace Star_Simulation
                 MyProtoPlanet protoPlanet = GenerateProtoPlanet(StarParent, ObjectNum, AsteroidFieldRadiuseses);
                 if ((Logging_JSON.Logging && Logging_JSON.ProtoPlanet) || Logging_JSON.Force) LogWrite(JsonSerializer.Serialize(protoPlanet), $"{Logging_FolderName}/lastProtoPlanet.json", true, true);
                 stellarSystem.StellarObjects.Add(protoPlanet);
-                if (i == 0 && Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.ProtoPlanet) ConsoleLog($"Generated the Proto Planet {protoPlanet.ID} \"{protoPlanet.Name}\" of {StarParent.ID} \"{StarParent.Name}\" with the seed {protoPlanet.ID}.");
-                if (i == 0 && (Logging_ObjectGeneration.File && Logging_ObjectGeneration.ProtoPlanetFile || Logging_ObjectGeneration.ForceFile)) LogWrite($"Generated the Proto Planet {protoPlanet.ID} \"{protoPlanet.Name}\" of {StarParent.ID} \"{StarParent.Name}\" with the seed {protoPlanet.ID}.");
+                if ((Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.ProtoPlanet) || Logging_ObjectGeneration.Force) ConsoleLog($"Generated the Proto Planet {protoPlanet.ID} \"{protoPlanet.Name}\" of {StarParent.ID} \"{StarParent.Name}\" with the seed {protoPlanet.ID}.");
+                if (Logging_ObjectGeneration.File && Logging_ObjectGeneration.ProtoPlanetFile || Logging_ObjectGeneration.ForceFile) LogWrite($"Generated the Proto Planet {protoPlanet.ID} \"{protoPlanet.Name}\" of {StarParent.ID} \"{StarParent.Name}\" with the seed {protoPlanet.ID}.");
                 ObjectNum++;
             }
 
@@ -215,8 +215,8 @@ namespace Star_Simulation
                 if ((Logging_JSON.Logging && Logging_JSON.DwarfPlanet) || Logging_JSON.Force) LogWrite(JsonSerializer.Serialize(dwarfPlanet), $"{Logging_FolderName}/lastDwarfPlanet.json", true, true);
                 stellarSystem.StellarObjects.Add(dwarfPlanet);
                 ObjectNum++;
-                if (i == 0 && Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.DwarfPlanet) ConsoleLog($"Generated the Dwarf Planet {dwarfPlanet.ID} \"{dwarfPlanet.Name}\" of {StarParent.ID} \"{StarParent.Name}\" with the seed {dwarfPlanet.ID}.");
-                if (i == 0 && ((Logging_ObjectGeneration.File && Logging_ObjectGeneration.DwarfPlanetFile) || Logging_ObjectGeneration.ForceFile)) LogWrite($"Generated the Dwarf Planet {dwarfPlanet.ID} \"{dwarfPlanet.Name}\" of {StarParent.ID} \"{StarParent.Name}\" with the seed {dwarfPlanet.ID}.");
+                if ((Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.DwarfPlanet) || Logging_ObjectGeneration.Force) ConsoleLog($"Generated the Dwarf Planet {dwarfPlanet.ID} \"{dwarfPlanet.Name}\" of {StarParent.ID} \"{StarParent.Name}\" with the seed {dwarfPlanet.ID}.");
+                if ((Logging_ObjectGeneration.File && Logging_ObjectGeneration.DwarfPlanetFile) || Logging_ObjectGeneration.ForceFile) LogWrite($"Generated the Dwarf Planet {dwarfPlanet.ID} \"{dwarfPlanet.Name}\" of {StarParent.ID} \"{StarParent.Name}\" with the seed {dwarfPlanet.ID}.");
             }
 
             for (int i = 0; i < planetAmount; i++)
