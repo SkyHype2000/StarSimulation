@@ -1,7 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Numerics;
+using System.Reflection;
+using System.Reflection.PortableExecutable;
+using System.Security.Cryptography;
 using System.Text;
 using static Star_Simulation.LoggingOptions;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Star_Simulation
 {
@@ -148,6 +153,37 @@ namespace Star_Simulation
             "Caldera",  "Canyon",    "Craton", "Basalt",  "Granite",  "Obsidian", "Olivine", "Quartz",
             "Magma",    "Mantle",    "Tundra", "Savanna", "Steppe",   "Plateau",  "Glacier", "Iceberg",
             "Borealis", "Australis", "Zodiac", "Eclipse", "Solstice", "Equinox",
+
+            // --- More Names from Gemini ---
+            // Stone/Desert/Vulkan Worlds
+            "Aurelia", "Balor",  "Caldera", "Drakonis", "Ferrum", "Garrak", "Ignis", "Kaelon", "Magnar", "Naxos", "Oakhaven",
+            "Pyros",   "Quarz",  "Riven", "Solis", "Tarnis", "Vespera", "Xylar", "Zorgon", "Arakis", "Bastion", "Cinder", "Durn",
+            "Erebos",  "Fulgur", "Gorath", "Helion", "Izar", "Jormung", "Korvax", "Lathis", "Moros", "Nyxar", "Orikon", "Phobos",
+            "Quor",    "Ragnor", "Searing", "Thalos", "Urak", "Vaelor", "Wraith", "Xenos", "Ymir", "Zarek", "Aethel", "Brontes",
+            "Caelum",  "Drax",   "Eos",
+
+            // Ice-/Gasgiant Nebula
+            "Alcyone",  "Boreas",   "Cryos",      "Dawnstar",    "Eir",     "Frostholm", "Glacies", "Hesperus",
+            "Icyra",    "Jotun",    "Krios",      "Lumina",      "Mistral", "Borealis",
+            "Nifl",     "Oberon",   "Permafrost", "Quicksilver", "Rime",    "Skadi",     "Tethys",  "Umbriel",
+            "Vanaheim", "Winteris", "Xanthe",     "Yggdras",     "Zephyrus",
+            "Aegir",    "Belenus",  "Chion",      "Delos",       "Elara",   "Fenrir",    "Galatea", "Hyperion",
+            "Inari",    "Juno",     "Kronos",     "Leto",        "Mnemos",  "Neith",     "Oceanus",
+            "Pan",      "Rhea",     "Selene",     "Triton",      "Uranus",  "Vali",      "Whisper", "Zeph",
+
+            // Ocean/Djungle/Biology
+            "Aquaria",  "Bryonia",  "Coralyn", "Thalassa",  "Verdant", "Sylva",    "Maris",
+            "Nereus",   "Flora",    "Gaiana",  "Pelagia",   "Viridis", "Undine",   "Limnea",   "Salacia", "Amphitrite",
+            "Melusine", "Naiad",    "Sirena",  "Lorelei",   "Azura",   "Brine",    "Cascadia",
+            "Dewfall",  "Estuaria", "Fjordis", "Greenleaf", "Halcyon", "Islandia", "Kelp",     "Lagoona", "Mangrove",
+            "Nectar",   "Oasis",    "Pandor",  "Raina",     "Reed",    "Sapphira", "Tidewater",
+            "Veridia",  "Willow",   "Xylem",   "Yerba",     "Zoa",     "Abalone",  "Baywatch", "Canopy",  "Delta",
+            "Estuary",  "Fen",
+
+            // Alien/Cosmic/Abstract
+            "Aethelgard", "Bellatrix", "Cygnus", "Daedalus", "Elysium", "Fomalhaut", "Gemini",  "Horizon",  "Ionis", "Janus",    "Kepler",  "Lyra",       "Meridian", "Nebula", "Orionis", "Polaris",
+            "Quasar",     "Rigel",     "Sirius", "Terra",    "Nova",    "Ursa",      "Vega",    "Wormwood", "Xanadu", "Zenith",  "Alnitak", "Betelgeuse", "Canopus",  "Deneb",  "Epsilon", "Fulcrum", "Giedi", "Hydrus",
+            "Iota",       "Kappa",     "Lambda", "Mira",     "Nashira", "Omega",     "Pleione", "Proxima",  "Qubit",  "Regulus", "Spica",   "Tau",        "Upsilon",  "Veloce", "Wolf",    "Xi",      "Zeta"
         };
 
         /// <summary>
