@@ -153,7 +153,7 @@ namespace Star_Simulation
          *    - Interstellare Besucher                         [  ] [Zukunft]
          *    
          * ---------------------------------------- Eportieren
-         *    - JSON                                           [Momentan Fertig]
+         *    - Logging                                           [Momentan Fertig]
          *    - CSV                                            [Zukunft]
          *    - NBT                                            [Zukunft]
          * 
@@ -176,18 +176,15 @@ namespace Star_Simulation
 
             //ConsoleLog($"Global Seed: {Global_Seed.seed}");
 
-            if (!Directory.Exists(LogFolderName)) Directory.CreateDirectory(LogFolderName);
+            if (!Directory.Exists(Logging_FolderName)) Directory.CreateDirectory(Logging_FolderName);
 
-            if (!Directory.Exists(ObjectGenerationLogFolderName)) Directory.CreateDirectory(ObjectGenerationLogFolderName);
-            if (!Directory.Exists(LoggingFile_JSON_Folder)) Directory.CreateDirectory(LoggingFile_JSON_Folder);
-            if (!Directory.Exists(StarLoggingFile_JSON_Folder)) Directory.CreateDirectory(StarLoggingFile_JSON_Folder);
-            if (!Directory.Exists(PlanetLoggingFile_JSON_Folder)) Directory.CreateDirectory(PlanetLoggingFile_JSON_Folder);
-            if (!Directory.Exists(ProtoPlanetLoggingFile_JSON_Folder)) Directory.CreateDirectory(ProtoPlanetLoggingFile_JSON_Folder);
-            if (!Directory.Exists(DwarfPlanetLoggingFile_JSON_Folder)) Directory.CreateDirectory(DwarfPlanetLoggingFile_JSON_Folder);
-            if (!Directory.Exists(AsteroidLoggingFile_JSON_Folder)) Directory.CreateDirectory(AsteroidLoggingFile_JSON_Folder);
-            if (!Directory.Exists(AsteroidBeltLoggingFile_JSON_Folder)) Directory.CreateDirectory(AsteroidBeltLoggingFile_JSON_Folder);
-
-            if (!Directory.Exists(NameGenerationLogFolderName)) Directory.CreateDirectory(NameGenerationLogFolderName);
+            if (!Directory.Exists(Logging_JSON.FolderName)) Directory.CreateDirectory(Logging_JSON.FolderName);
+            if (!Directory.Exists(Logging_JSON.Star_FolderName)) Directory.CreateDirectory(Logging_JSON.Star_FolderName);
+            if (!Directory.Exists(Logging_JSON.Planet_FolderName)) Directory.CreateDirectory(Logging_JSON.Planet_FolderName);
+            if (!Directory.Exists(Logging_JSON.ProtoPlanet_FolderName)) Directory.CreateDirectory(Logging_JSON.ProtoPlanet_FolderName);
+            if (!Directory.Exists(Logging_JSON.DwarfPlanet_FolderName)) Directory.CreateDirectory(Logging_JSON.DwarfPlanet_FolderName);
+            if (!Directory.Exists(Logging_JSON.Asteroid_FolderName)) Directory.CreateDirectory(Logging_JSON.Asteroid_FolderName);
+            if (!Directory.Exists(Logging_JSON.AsteroidBelt_FolderName)) Directory.CreateDirectory(Logging_JSON.AsteroidBelt_FolderName);
 
             RUNNING = true;
             LogWriteStart();
@@ -247,7 +244,7 @@ namespace Star_Simulation
                 ConsoleKey key = Console.ReadKey().Key;
                 if (key == ConsoleKey.Q || key == ConsoleKey.C || key == ConsoleKey.Escape) break;
 
-                if (LoggingFile_JSON && StarLoggingFile_JSON)
+                if ((Logging_ObjectGeneration.File && Logging_ObjectGeneration.StarFile) || Logging_ObjectGeneration.ForceFile)
                 {
                     string stellarSystemJSON = JsonSerializer.Serialize(star, new JsonSerializerOptions
                     {
@@ -257,7 +254,7 @@ namespace Star_Simulation
                         IncludeFields = true,
                         NumberHandling = JsonNumberHandling.AllowNamedFloatingPointLiterals
                     });
-                    LogWrite(stellarSystemJSON, $"{StarLoggingFile_JSON_Folder}/{star.Name}-{star.ID}.json", true, true);
+                    LogWrite(stellarSystemJSON, $"{Logging_JSON.Star_FolderName}/{star.Name}-{star.ID}.json", true, true);
                 }
                 Console.Clear();
                 ConsoleLog("\x1b[3J");
@@ -277,54 +274,13 @@ namespace Star_Simulation
 
             if (overwriteLogging)
             {
-                Logging = false;
-                StarLogging = false;
-                PlanetLogging = false;
-                ProtoPlanetLogging = false;
-                DwarfPlanetLogging = false;
-                AstroidLogging = false;
-                AstroidBeltLogging = false;
-
-                ObjectGenerationLogging = false;
-                ObjectGenerationPlacingTrysLoggingFile = false;
-
-                LoggingFile = false;
-                ObjectGenerationStarLoggingFile = false;
-                ObjectGenerationPlanetLoggingFile = false;
-                ObjectGenerationProtoPlanetLoggingFile = false;
-                ObjectGenerationDwarfPlanetLoggingFile = false;
-                ObjectGenerationPlanetAsteroidBeltIterationLoggingFile = false;
-                ObjectGenerationAsteroidLoggingFile = false;
-                ObjectGenerationAsteroidBeltLoggingFile = false;
-                ForceLoggingFile = false;
-
-                LoggingFile_JSON = false;
-                StarLoggingFile_JSON = false;
-                PlanetLoggingFile_JSON = false;
-                ProtoPlanetLoggingFile_JSON = false;
-                DwarfPlanetLoggingFile_JSON = false;
-                AsteroidLoggingFile_JSON = false;
-                AsteroidBeltLoggingFile_JSON = false;
-
-                ResourceGeneration_Logging = false;
-                ResourceGeneration_StarLogging = false;
-                ResourceGeneration_ProtoPlanetLogging = false;
-                ResourceGeneration_DwarfPlanetLogging = false;
-                ResourceGeneration_PlanetLogging = false;
-                ResourceGeneration_AsteroidBeltLogging = false;
-                ResourceGeneration_AsteroidLogging = false;
-                ResourceGeneration_BuildResourceLogging = false;
-                ResourceGeneration_ResourceListLogging = false;
-
-                ResourceGeneration_LoggingFile = false;
-                ResourceGeneration_StarLoggingFile = false;
-                ResourceGeneration_ProtoPlanetLoggingFile = false;
-                ResourceGeneration_DwarfPlanetLoggingFile = false;
-                ResourceGeneration_PlanetLoggingFile = false;
-                ResourceGeneration_AsteroidBeltLoggingFile = false;
-                ResourceGeneration_AsteroidLoggingFile = false;
-                ResourceGeneration_BuildResourceLoggingFile = false;
-                ResourceGeneration_ResourceListLoggingFile = false;
+                MasterLogSwitch = false;
+                Logging_ObjectGeneration.Logging = false;
+                Logging_ObjectGeneration.File = false;
+                Logging_JSON.Logging = false;
+                Logging_Name.Logging = false;
+                Logging_ResourceGeneration.Logging = false;
+                Logging_ResourceGeneration.File = false;
             }
 
             for (int i = 0; i < seedIterations; i++)

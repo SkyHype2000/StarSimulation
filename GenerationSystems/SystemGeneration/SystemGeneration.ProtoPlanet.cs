@@ -33,12 +33,12 @@ namespace Star_Simulation
             string name = GenerateNameMarkov(seed, PlanetNames, GenerateName2_MinMaxPlanetDefault);
             string id = seed.NextID(4, 8);
 
-            if (ForceLoggingFile) LogWrite($"Start Generating the Proto Planet \"{name}\" with seed {seed.pos}");
+            if (Logging_JSON.Logging) LogWrite($"Start Generating the Proto Planet \"{name}\" with seed {seed.pos}");
 
             int beltNum = seed.Next(AsteroidBeltsOrbitalRadius.Length);
             MinMax<double> beltRange = AsteroidBeltsOrbitalRadius[beltNum];
 
-            if (ForceLoggingFile) LogWrite($"Chose {beltNum+1}th Asteroid Belt ({beltRange.Min/AU} - {beltRange.Max/AU} AU) in {StarParent.Name}");
+            if (Logging_JSON.Logging) LogWrite($"Chose {beltNum+1}th Asteroid Belt ({beltRange.Min/AU} - {beltRange.Max/AU} AU) in {StarParent.Name}");
 
             double PeriapsisRadius = 0;
             double PeriapsisSpeed = 0;
@@ -57,10 +57,12 @@ namespace Star_Simulation
             }
             MinMax<double> orbitalRange = new MinMax<double>(PeriapsisRadius, ApoapsisRadius);
 
-            if (Logging && ProtoPlanetLogging) ConsoleLog($"Protoplanet {name} ({id}) with Seed {seed.seed} from {StarParent.Name}" +
-                                                          $"Attemps:{trys} - AstBelt:{beltRange.Floor()} m ProtoPlanetOrbit:{orbitalRange.Floor()} m");
-            if (LoggingFile && ObjectGenerationProtoPlanetLoggingFile || ForceLoggingFile) ConsoleLog($"Protoplanet {name} ({id}) with Seed {seed.seed} from {StarParent.Name}" +
-                                                                                      $"Attemps:{trys} - AstBelt:{beltRange.Floor()} m ProtoPlanetOrbit:{orbitalRange.Floor()} m");
+            if ((Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.ProtoPlanet) || Logging_ObjectGeneration.Force)
+                ConsoleLog($"Protoplanet {name} ({id}) with Seed {seed.seed} from {StarParent.Name}" +
+                           $"Attemps:{trys} - AstBelt:{beltRange.Floor()} m ProtoPlanetOrbit:{orbitalRange.Floor()} m");
+            if ((Logging_ObjectGeneration.File && Logging_ObjectGeneration.ProtoPlanetFile) || Logging_ObjectGeneration.ForceFile)
+                ConsoleLog($"Protoplanet {name} ({id}) with Seed {seed.seed} from {StarParent.Name}" +
+                           $"Attemps:{trys} - AstBelt:{beltRange.Floor()} m ProtoPlanetOrbit:{orbitalRange.Floor()} m");
 
             MyPlanetResources composition = GeneratePlanetResources(seed);
 

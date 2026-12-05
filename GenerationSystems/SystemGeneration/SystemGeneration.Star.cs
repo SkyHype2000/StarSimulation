@@ -32,8 +32,8 @@ namespace Star_Simulation
 
             string name = GenerateNameMarkov(seed, StarNames, GenerateName2_MinMaxStarDefault);
             starGeneration.Name = name;
-            if (Logging) ConsoleLog($"Generating the Star {id} \"{name}\" with the seed {seed.seed}.");
-            LogWrite($"Generating the Star {id} \"{name}\" with the seed {seed.seed}.");
+            if ((Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.Star) || Logging_ObjectGeneration.Force) ConsoleLog($"Generating the Star {id} \"{name}\" with the seed {seed.seed}.");
+            if ((Logging_ObjectGeneration.File && Logging_ObjectGeneration.StarFile) || Logging_ObjectGeneration.ForceFile) LogWrite($"Generating the Star {id} \"{name}\" with the seed {seed.seed}.");
 
             double mass = GetStarMass(seed);
             starGeneration.Mass = mass;
@@ -55,43 +55,51 @@ namespace Star_Simulation
             ILuminosityClass luminosityClass = GetLuminosityClassByRadius(radius);
             starGeneration.LuminosityClass = luminosityClass;
 
-            if (Logging && StarLogging)
+            if ((Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.Star) || Logging_ObjectGeneration.Force)
             {
-                ConsoleLog($"Mass:           {mass} kg");
-                ConsoleLog($"Radius:         {radius} m");
-                ConsoleLog($"Norm:           {norm}");
-                ConsoleLog($"Temperature:    {temperature} °K");
-                ConsoleLog($"Watt:           {watt} W");
-                ConsoleLog($"Spectral-Class: {subspectralClass.ParentSpectralClass.Class}{subspectralClass.SubClass}");
-                ConsoleLog($"Lum-Class:      {luminosityClass.Class}");
+                ConsoleLog([
+                    $"Mass:           {mass} kg",
+                    $"Radius:         {radius} m",
+                    $"Norm:           {norm}",
+                    $"Temperature:    {temperature} °K",
+                    $"Watt:           {watt} W",
+                    $"Spectral-Class: {subspectralClass.ParentSpectralClass.Class}{subspectralClass.SubClass}",
+                    $"Lum-Class:      {luminosityClass.Class}"
+                    ]);
             }
-            if (LoggingFile && ObjectGenerationStarLoggingFile || ForceLoggingFile)
+            if ((Logging_ObjectGeneration.File && Logging_ObjectGeneration.StarFile) || Logging_ObjectGeneration.ForceFile)
             {
-                LogWrite($"Mass:           {mass} kg");
-                LogWrite($"Radius:         {radius} m");
-                LogWrite($"Norm:           {norm}");
-                LogWrite($"Temperature:    {temperature} °K");
-                LogWrite($"Watt:           {watt} W");
-                LogWrite($"Spectral-Class: {subspectralClass.ParentSpectralClass.Class}{subspectralClass.SubClass}");
-                LogWrite($"Lum-Class:      {luminosityClass.Class}");
+                LogWrite([
+                    $"Mass:           {mass} kg",
+                    $"Radius:         {radius} m",
+                    $"Norm:           {norm}",
+                    $"Temperature:    {temperature} °K",
+                    $"Watt:           {watt} W",
+                    $"Spectral-Class: {subspectralClass.ParentSpectralClass.Class}{subspectralClass.SubClass}",
+                    $"Lum-Class:      {luminosityClass.Class}"
+                    ]);
             }
 
             MyStellarSystem stellarSystem = GenerateStellarSystem(seed, starGeneration);
             starGeneration.StellarSystem = stellarSystem;
 
-            if (Logging && StarLogging) ConsoleLog($"Generated the {subspectralClass.ParentSpectralClass.Class}{subspectralClass.SubClass} {subspectralClass.ParentSpectralClass.StarColorName} Star \"{name}\" with: {stellarSystem.StellarObjects.Count} Stellar Objects and {stellarSystem.StellarEvents.Count} Stellar Events;");
-            if (LoggingFile && ObjectGenerationStarLoggingFile || ForceLoggingFile) LogWrite($"Generated the {subspectralClass.ParentSpectralClass.Class}{subspectralClass.SubClass} {subspectralClass.ParentSpectralClass.StarColorName} Star \"{name}\" with: {stellarSystem.StellarObjects.Count} Stellar Objects and {stellarSystem.StellarEvents.Count} Stellar Events;");
+            if ((Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.Star) || Logging_ObjectGeneration.Force)
+                ConsoleLog($"Generated the {subspectralClass.ParentSpectralClass.Class}{subspectralClass.SubClass} {subspectralClass.ParentSpectralClass.StarColorName} Star \"{name}\" with: {stellarSystem.StellarObjects.Count} Stellar Objects and {stellarSystem.StellarEvents.Count} Stellar Events;");
+            if ((Logging_ObjectGeneration.Star && Logging_ObjectGeneration.StarFile) || Logging_ObjectGeneration.ForceFile)
+                LogWrite($"Generated the {subspectralClass.ParentSpectralClass.Class}{subspectralClass.SubClass} {subspectralClass.ParentSpectralClass.StarColorName} Star \"{name}\" with: {stellarSystem.StellarObjects.Count} Stellar Objects and {stellarSystem.StellarEvents.Count} Stellar Events;");
 
-            if (ObjectGenerationNameLoggingFile) stellarSystem.StellarObjects.ForEach((e) =>
+            if (Logging_Name.Logging) stellarSystem.StellarObjects.ForEach((e) =>
             {
-                if (!Directory.Exists(NameGenerationLogFolderName)) Directory.CreateDirectory(NameGenerationLogFolderName);
-                if (e.GetType() != typeof(MyAsteroid))
-                LogWrite($"[{e.Seed.PadRight(80)}] {e.Name}", $"{NameGenerationLogFolderName}/{NameGenerationLogFileName}");
-                if((e.GetType() == typeof(MyAsteroid)) && NameGenerationLogFileAstroids) LogWrite($"[{e.Seed.PadRight(80)}] {e.Name}", $"{NameGenerationLogFolderName}/{NameGenerationLogFileName}");
+                if (!Directory.Exists(Logging_Name.FolderName)) Directory.CreateDirectory(Logging_Name.FolderName);
+                else
+                {
+                    Directory.Delete(Logging_Name.FolderName, true);
+                    Directory.CreateDirectory(Logging_Name.FolderName);
+                }
             });
-            if (ObjectGenerationLogging) stellarSystem.StellarObjects.ForEach((e) =>
+            if ((Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.FinalFile) || Logging_ObjectGeneration.ForceFile) stellarSystem.StellarObjects.ForEach((e) =>
             {
-                LogWrite($"[{e.Seed.PadRight(80)}] {e.Name} m={e.Mass}", ObjectGenerationLogFileName);
+                LogWrite($"[{e.Seed.PadRight(80)}] {e.Name} m={e.Mass}kg", Logging_FolderName);
             });
 
             StarNum++;
@@ -122,41 +130,47 @@ namespace Star_Simulation
             uint totalObjectAmount = GC_Settings.ObjectsStellarSystem ? seed.Next(GC_Star.RangeObjectsStellarSystem.Max, GC_Star.RangeObjectsStellarSystem.Min) : 0;
             credits = totalObjectAmount;
             credits -= (GC_Settings.AsteroidsStellarSystem && GC_Star.RangeAsteroidsStellarSystem.Min > 0) ? GC_Star.RangeAsteroidsStellarSystem.Min : 0;
-            if (Logging && StarLogging) ConsoleLog($"totalObjectAmount:   {totalObjectAmount.ToString().PadLeft(4, '0')}");
-            if (Logging && StarLogging) ConsoleLog($"Credits:             {credits.ToString().PadLeft(4, '0')}");
+            if ((Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.Star) || Logging_ObjectGeneration.Force)
+                ConsoleLog([
+                    $"totalObjectAmount:   {totalObjectAmount.ToString().PadLeft(4, '0')}",
+                    $"Credits:             {credits.ToString().PadLeft(4, '0')}"]);
+            if ((Logging_ObjectGeneration.File && Logging_ObjectGeneration.StarFile) || Logging_ObjectGeneration.ForceFile)
+                LogWrite([
+                    $"totalObjectAmount:   {totalObjectAmount.ToString().PadLeft(4, '0')}",
+                    $"Credits:             {credits.ToString().PadLeft(4, '0')}"]);
 
             uint asteroidFieldAmount = GC_Settings.AsteroidFieldsStellarSystem ? seed.Next(actualMax(GC_Star.RangeAsteroidFieldsStellarSystem.Max, credits), GC_Star.RangeAsteroidFieldsStellarSystem.Min, true) : 0;
             credits -= asteroidFieldAmount;
-            if (Logging && StarLogging) ConsoleLog($"asteroidFieldAmount: {asteroidFieldAmount.ToString().PadLeft(4, '0')}");
-            if (LoggingFile && ObjectGenerationStarLoggingFile || ForceLoggingFile) LogWrite($"asteroidFieldAmount: {asteroidFieldAmount.ToString().PadLeft(4, '0')}");
+            if ((Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.Star) || Logging_ObjectGeneration.Force) ConsoleLog($"asteroidFieldAmount: {asteroidFieldAmount.ToString().PadLeft(4, '0')}");
+            if ((Logging_ObjectGeneration.File && Logging_ObjectGeneration.StarFile) || Logging_ObjectGeneration.ForceFile) LogWrite($"asteroidFieldAmount: {asteroidFieldAmount.ToString().PadLeft(4, '0')}");
 
             uint planetAmount = GC_Settings.PlanetsStellarSystem ? seed.Next(actualMax(GC_Star.RangePlanetsStellarSystem.Max, credits), GC_Star.RangePlanetsStellarSystem.Min, true) : 0;
             credits -= planetAmount;
-            if (Logging && StarLogging) ConsoleLog($"planetAmount:        {planetAmount.ToString().PadLeft(4, '0')}");
-            if (LoggingFile && ObjectGenerationStarLoggingFile || ForceLoggingFile) LogWrite($"planetAmount:        {planetAmount.ToString().PadLeft(4, '0')}");
+            if ((Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.Star) || Logging_ObjectGeneration.Force) ConsoleLog($"planetAmount:        {planetAmount.ToString().PadLeft(4, '0')}");
+            if ((Logging_ObjectGeneration.File && Logging_ObjectGeneration.StarFile) || Logging_ObjectGeneration.ForceFile) LogWrite($"planetAmount:        {planetAmount.ToString().PadLeft(4, '0')}");
 
             uint protoPlanetAmount = GC_Settings.ProtoPlanetsStellarSystem ? seed.Next(actualMax(GC_Star.RangeProtoplanetsStellarSystem.Max, credits), GC_Star.RangeProtoplanetsStellarSystem.Min, true) : 0;
             if (asteroidFieldAmount == 0) protoPlanetAmount = 0;
             credits -= protoPlanetAmount;
-            if (Logging && StarLogging) ConsoleLog($"protoPlanetAmount:   {protoPlanetAmount.ToString().PadLeft(4, '0')}");
-            if (LoggingFile && ObjectGenerationStarLoggingFile || ForceLoggingFile) LogWrite($"protoPlanetAmount:   {protoPlanetAmount.ToString().PadLeft(4, '0')}");
+            if ((Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.Star) || Logging_ObjectGeneration.Force) ConsoleLog($"protoPlanetAmount:   {protoPlanetAmount.ToString().PadLeft(4, '0')}");
+            if ((Logging_ObjectGeneration.File && Logging_ObjectGeneration.StarFile) || Logging_ObjectGeneration.ForceFile) LogWrite($"protoPlanetAmount:   {protoPlanetAmount.ToString().PadLeft(4, '0')}");
 
             uint dwarfPlanetAmount = GC_Settings.DwarfPlanetsStellarSystem ? seed.Next(actualMax(GC_Star.RangeDwarfPlanetsStellarSystem.Max, credits), GC_Star.RangeDwarfPlanetsStellarSystem.Min, true) : 0;
             if (asteroidFieldAmount == 0) dwarfPlanetAmount = 0;
             credits -= dwarfPlanetAmount;
-            if (Logging && StarLogging) ConsoleLog($"dwarfPlanetAmount:   {dwarfPlanetAmount.ToString().PadLeft(4, '0')}");
-            if (LoggingFile && ObjectGenerationStarLoggingFile || ForceLoggingFile) LogWrite($"dwarfPlanetAmount:   {dwarfPlanetAmount.ToString().PadLeft(4, '0')}");
+            if ((Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.Star) || Logging_ObjectGeneration.Force) ConsoleLog($"dwarfPlanetAmount:   {dwarfPlanetAmount.ToString().PadLeft(4, '0')}");
+            if ((Logging_ObjectGeneration.File && Logging_ObjectGeneration.StarFile) || Logging_ObjectGeneration.ForceFile) LogWrite($"dwarfPlanetAmount:   {dwarfPlanetAmount.ToString().PadLeft(4, '0')}");
 
             uint cometAmount = GC_Settings.CometsStellarSystem ? seed.Next(actualMax(GC_Star.RangeCometsStellarSystem.Max, credits), GC_Star.RangeCometsStellarSystem.Min, true) : 0;
             credits -= cometAmount;
-            if (Logging && StarLogging) ConsoleLog($"cometAmount:         {cometAmount.ToString().PadLeft(4, '0')}");
-            if (LoggingFile && ObjectGenerationStarLoggingFile || ForceLoggingFile) LogWrite($"cometAmount:         {cometAmount.ToString().PadLeft(4, '0')}");
+            if ((Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.Star) || Logging_ObjectGeneration.Force) ConsoleLog($"cometAmount:         {cometAmount.ToString().PadLeft(4, '0')}");
+            if ((Logging_ObjectGeneration.File && Logging_ObjectGeneration.StarFile) || Logging_ObjectGeneration.ForceFile) LogWrite($"cometAmount:         {cometAmount.ToString().PadLeft(4, '0')}");
 
             // Astroids has to be enabled if you want to make sure, that the System is always using all Credits
             uint astroidAmount = GC_Settings.AsteroidsStellarSystem ? (credits + GC_Star.RangeAsteroidsStellarSystem.Min) : 0;
             credits -= astroidAmount;
-            if (Logging && StarLogging) ConsoleLog($"astroidAmount:       {astroidAmount.ToString().PadLeft(4, '0')}");
-            if (LoggingFile && ObjectGenerationStarLoggingFile || ForceLoggingFile) LogWrite($"astroidAmount:       {astroidAmount.ToString().PadLeft(4, '0')}");
+            if ((Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.Star) || Logging_ObjectGeneration.Force) ConsoleLog($"astroidAmount:       {astroidAmount.ToString().PadLeft(4, '0')}");
+            if ((Logging_ObjectGeneration.File && Logging_ObjectGeneration.StarFile) || Logging_ObjectGeneration.ForceFile) LogWrite($"astroidAmount:       {astroidAmount.ToString().PadLeft(4, '0')}");
 
             double lastOrbitalHeight = (double)StarParent.Radius;
 
@@ -168,9 +182,17 @@ namespace Star_Simulation
 
             double lastAsteroidOuterRadius = seed.Next(GC_SpaceRock.AsteroidBeltStartingDistance);
 
+            /**
+             * Planet Generation:
+             * First: Asteroid Field + Proto Planets
+             * Sec: Dwarf Planets
+             * Third: Actual Planets
+             */
+
             for (int i = 0; i < asteroidFieldAmount; i++)
             {
                 MyAsteroidBelt astBelt = GenerateAsteroidBelt(StarParent, i, lastAsteroidOuterRadius, i == 0);
+                if ((Logging_JSON.Logging && Logging_JSON.AsteroidBelt) || Logging_JSON.Force) LogWrite(JsonSerializer.Serialize(astBelt), $"{Logging_FolderName}/lastAsteroidBelt.json", true, true);
                 stellarSystem.StellarObjects.Add(astBelt);
                 AsteroidFieldRadiuseses[i] = new MinMax<double>(astBelt.InnerRadius, astBelt.OuterRadius);
                 lastAsteroidOuterRadius = astBelt.OuterRadius;
@@ -180,27 +202,27 @@ namespace Star_Simulation
             for (int i = 0; i < protoPlanetAmount; i++)
             {
                 MyProtoPlanet protoPlanet = GenerateProtoPlanet(StarParent, ObjectNum, AsteroidFieldRadiuseses);
-                if (ObjectGenerationLogging) File.WriteAllText("lastProtoPlanet.json", JsonSerializer.Serialize(protoPlanet));
+                if ((Logging_JSON.Logging && Logging_JSON.ProtoPlanet) || Logging_JSON.Force) LogWrite(JsonSerializer.Serialize(protoPlanet), $"{Logging_FolderName}/lastProtoPlanet.json", true, true);
                 stellarSystem.StellarObjects.Add(protoPlanet);
-                if (i == 0 && Logging && ProtoPlanetLogging) ConsoleLog($"Generated the Proto Planet {protoPlanet.ID} \"{protoPlanet.Name}\" of {StarParent.ID} \"{StarParent.Name}\" with the seed {protoPlanet.ID}.");
-                if (i == 0 && (LoggingFile && ObjectGenerationProtoPlanetLoggingFile || ForceLoggingFile)) LogWrite($"Generated the Proto Planet {protoPlanet.ID} \"{protoPlanet.Name}\" of {StarParent.ID} \"{StarParent.Name}\" with the seed {protoPlanet.ID}.");
+                if (i == 0 && Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.ProtoPlanet) ConsoleLog($"Generated the Proto Planet {protoPlanet.ID} \"{protoPlanet.Name}\" of {StarParent.ID} \"{StarParent.Name}\" with the seed {protoPlanet.ID}.");
+                if (i == 0 && (Logging_ObjectGeneration.File && Logging_ObjectGeneration.ProtoPlanetFile || Logging_ObjectGeneration.ForceFile)) LogWrite($"Generated the Proto Planet {protoPlanet.ID} \"{protoPlanet.Name}\" of {StarParent.ID} \"{StarParent.Name}\" with the seed {protoPlanet.ID}.");
                 ObjectNum++;
             }
 
             for (int i = 0; i < dwarfPlanetAmount; i++)
             {
                 MyDwarfPlanet dwarfPlanet = GenerateDwarfPlanet(StarParent, ObjectNum, AsteroidFieldRadiuseses);
-                if (ObjectGenerationLogging) File.WriteAllText("lastDwarfPlanet.json", JsonSerializer.Serialize(dwarfPlanet));
+                if ((Logging_JSON.Logging && Logging_JSON.DwarfPlanet) || Logging_JSON.Force) LogWrite(JsonSerializer.Serialize(dwarfPlanet), $"{Logging_FolderName}/lastDwarfPlanet.json", true, true);
                 stellarSystem.StellarObjects.Add(dwarfPlanet);
                 ObjectNum++;
-                if (i == 0 && Logging && DwarfPlanetLogging) ConsoleLog($"Generated the Dwarf Planet {dwarfPlanet.ID} \"{dwarfPlanet.Name}\" of {StarParent.ID} \"{StarParent.Name}\" with the seed {dwarfPlanet.ID}.");
-                if (i == 0 && (LoggingFile && ObjectGenerationDwarfPlanetLoggingFile || ForceLoggingFile)) LogWrite($"Generated the Dwarf Planet {dwarfPlanet.ID} \"{dwarfPlanet.Name}\" of {StarParent.ID} \"{StarParent.Name}\" with the seed {dwarfPlanet.ID}.");
+                if (i == 0 && Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.DwarfPlanet) ConsoleLog($"Generated the Dwarf Planet {dwarfPlanet.ID} \"{dwarfPlanet.Name}\" of {StarParent.ID} \"{StarParent.Name}\" with the seed {dwarfPlanet.ID}.");
+                if (i == 0 && ((Logging_ObjectGeneration.File && Logging_ObjectGeneration.DwarfPlanetFile) || Logging_ObjectGeneration.ForceFile)) LogWrite($"Generated the Dwarf Planet {dwarfPlanet.ID} \"{dwarfPlanet.Name}\" of {StarParent.ID} \"{StarParent.Name}\" with the seed {dwarfPlanet.ID}.");
             }
 
             for (int i = 0; i < planetAmount; i++)
             {
                 lastPlanet = GeneratePlanet(StarParent, ObjectNum, lastOrbitalHeight, AsteroidFieldRadiuseses);
-                if (ObjectGenerationLogging) File.WriteAllText($"{PlanetLoggingFile_JSON_Folder}/lastPlanet.json", JsonSerializer.Serialize(lastPlanet));
+                if ((Logging_JSON.Logging && Logging_JSON.Planet) || Logging_JSON.Force) LogWrite(JsonSerializer.Serialize(lastPlanet), $"{Logging_FolderName}/lastPlanet.json", true, true);
                 stellarSystem.StellarObjects.Add(lastPlanet);
                 lastOrbitalHeight = lastPlanet.Orbit.OrbitalRadiusApogee;
 
@@ -221,6 +243,8 @@ namespace Star_Simulation
                 stellarSystem.StellarObjects.Add(GenerateAsteroid(StarParent, i, OrbitalRange, PlanetSOIHeights));
                 ObjectNum++;
             }
+
+            // I'am Hungry, i will go eat something lol
 
             return stellarSystem;
 

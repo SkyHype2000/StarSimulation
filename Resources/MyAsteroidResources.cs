@@ -143,22 +143,22 @@ namespace Star_Simulation
         {
             try
             {
-                //if (Logging && log && ResourceGeneration_Logging) ConsoleLog($"Starting to Generate Planet Core RawResources");
-                //if (logWrite && ResourceGeneration_LoggingFile) LogWrite($"Starting to Generate Planet Core RawResources");
+                //if (Logging_ResourceGeneration.Force || (log && Logging_ResourceGeneration.Logging)) ConsoleLog($"Starting to Generate Planet Core RawResources");
+                //if (logWrite && Logging_ResourceGeneration.Logging_JSON) LogWrite($"Starting to Generate Planet Core RawResources");
                 //MyResourceList core = GeneratePlanetCoreResources(seed, log);
                 //core.BuildRealResources($"core GeneratePlanetResource, seed={seed.pos}");
 
-                if (Logging && ResourceGeneration_AsteroidLogging) ConsoleLog($"Starting to Generate Asteroid RawResources");
-                if (LoggingFile && ResourceGeneration_AsteroidLoggingFile || ForceLoggingFile) LogWrite($"Starting to Generate Asteroid RawResources; seedstate={seed.pos}");
+                if (Logging_ResourceGeneration.Force || (Logging_ResourceGeneration.Logging && Logging_ResourceGeneration.Asteroid)) ConsoleLog($"Starting to Generate Asteroid RawResources");
+                if (Logging_ResourceGeneration.ForceFile && (Logging_ResourceGeneration.File && Logging_ResourceGeneration.AsteroidFile)) LogWrite($"Starting to Generate Asteroid RawResources; seedstate={seed.pos}");
 
                 AsteroidTypeInfo asteroidType = seed.GetItem(AsteroidTypes);
 
-                if (Logging && ResourceGeneration_AsteroidLogging) ConsoleLog($"Asteroidtype => {asteroidType.ClassType.ToString()}");
-                if (LoggingFile && ResourceGeneration_AsteroidLoggingFile || ForceLoggingFile) LogWrite($"Asteroidtype => {asteroidType.ClassType.ToString()}");
+                if (Logging_ResourceGeneration.Force || (Logging_ResourceGeneration.Logging && Logging_ResourceGeneration.Asteroid)) ConsoleLog($"Asteroidtype => {asteroidType.ClassType.ToString()}");
+                if (Logging_ResourceGeneration.ForceFile && (Logging_ResourceGeneration.File && Logging_ResourceGeneration.AsteroidFile)) LogWrite($"Asteroidtype => {asteroidType.ClassType.ToString()}");
                 asteroidType.Resources.RealResources.ForEach((e) =>
                 {
-                    if (Logging && ResourceGeneration_AsteroidLogging) ConsoleLog($"Generated Resource: \"{e.Resource.Name}\" with {e.Value}ppm/{e.Percent*100}%");
-                    if (LoggingFile && ResourceGeneration_AsteroidLoggingFile || ForceLoggingFile) LogWrite($"Generated Resource: \"{e.Resource.Name}\" with {e.Value}ppm/{e.Percent*100}%");
+                    if (Logging_ResourceGeneration.Force || (Logging_ResourceGeneration.Logging && Logging_ResourceGeneration.Asteroid)) ConsoleLog($"Generated Resource: \"{e.Resource.Name}\" with {e.Value}ppm/{e.Percent*100}%");
+                    if (Logging_ResourceGeneration.ForceFile && (Logging_ResourceGeneration.File && Logging_ResourceGeneration.AsteroidFile)) LogWrite($"Generated Resource: \"{e.Resource.Name}\" with {e.Value}ppm/{e.Percent*100}%");
                 });
 
                 return new() { Type=asteroidType.ClassType, ResourceList = asteroidType.Resources };

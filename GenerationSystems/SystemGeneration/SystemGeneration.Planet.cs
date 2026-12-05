@@ -40,8 +40,8 @@ namespace Star_Simulation
             string id = $"{StarParent.ID}-{ObjectNumber:X2}";
             planet.ID = id;
 
-            if (Logging && PlanetLogging) ConsoleLog($"Generating the Planet {id} \"{name}\" of {StarParent.ID} \"{StarParent.Name}\" with the seed {seed.seed}.");
-            if (LoggingFile && ObjectGenerationPlanetLoggingFile || ForceLoggingFile) LogWrite($"Generating the Planet {id} \"{name}\" of {StarParent.ID} \"{StarParent.Name}\" with the seed {seed.seed}.");
+            if ((Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.Planet) || Logging_ObjectGeneration.Force) ConsoleLog($"Generating the Planet {id} \"{name}\" of {StarParent.ID} \"{StarParent.Name}\" with the seed {seed.seed}.");
+            if ((Logging_ObjectGeneration.File && Logging_ObjectGeneration.PlanetFile) || Logging_ObjectGeneration.ForceFile) LogWrite($"Generating the Planet {id} \"{name}\" of {StarParent.ID} \"{StarParent.Name}\" with the seed {seed.seed}.");
 
             double radius = seed.Next(GC_Planet.RangePlanetRadius);
             planet.Radius = radius;
@@ -52,12 +52,12 @@ namespace Star_Simulation
             //double mass = CalculateBasicSphereMass(radius, EarthDensity);
             double mass = CalculatePlanetMass(composition, radius);
             planet.Mass = mass;
-            if (Logging && PlanetLogging) ConsoleLog($"Mass:                   {mass} kg");
-            if (LoggingFile && ObjectGenerationPlanetLoggingFile || ForceLoggingFile) LogWrite($"Mass:                   {mass} kg");
+            if ((Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.Planet) || Logging_ObjectGeneration.Force) ConsoleLog($"Mass:                   {mass} kg");
+            if ((Logging_ObjectGeneration.File && Logging_ObjectGeneration.PlanetFile) || Logging_ObjectGeneration.ForceFile) LogWrite($"Mass:                   {mass} kg");
 
             double orbitalRadiusPe = 0;
             if (lastPlanet == null)
-                orbitalRadiusPe = (double)(seed.Next(GC_Planet.RangeDistanceBetweenPlanets.Max, GC_Planet.RangeDistanceBetweenPlanets.Min) + StarParent.Radius + seed.Next(GC_Planet.RangeDistanceBetweenPlanets.Min))!;
+                orbitalRadiusPe = (double)(seed.Next(GC_Planet.RangeDistanceBetweenPlanets) + StarParent.Radius + seed.Next(GC_Planet.RangeDistanceBetweenPlanets.Min))!;
             else
                 orbitalRadiusPe = OrbitalCalculation.GetOrbitalRadiusPlanet(seed, mass, (double)StarParent.Mass!, lastOrbitalRadius, CalculateSOI(lastPlanet.Mass, (double)StarParent.Mass!, lastPlanet.Orbit.OrbitalRadiusPerigee), GC_Planet.RangeDistanceBetweenPlanets, false);
 
@@ -87,13 +87,13 @@ namespace Star_Simulation
                 double SOIAP = CalculateSOI(mass, (double)StarParent.Mass!, orbitalRadiusAp);
                 MinMax<double> SOIAP_RANGE = new MinMax<double>(orbitalRadiusAp - SOIAP, orbitalRadiusAp + SOIAP);
 
-                if (Logging && PlanetAsteroidBeltIterationLogging)
+                if ((Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.PlacingTrys) || Logging_ObjectGeneration.Force)
                 {
                     ConsoleLog($"Asteroid Belt Testing Iteration {validOrbitSearchIterations.ToString().PadLeft(5, '0')}:");
                     ConsoleLog($"SOIPE_RANGE: {SOIPE_RANGE.Floor()} ({SOIPE_RANGE.Floor() / MinMaxAU} AU)");
                     ConsoleLog($"SOIAP_RANGE: {SOIAP_RANGE.Floor()} ({SOIAP_RANGE.Floor() / MinMaxAU} AU)");
                 }
-                if (LoggingFile && ObjectGenerationPlanetAsteroidBeltIterationLoggingFile || ForceLoggingFile)
+                if ((Logging_ObjectGeneration.File && Logging_ObjectGeneration.PlacingTrysFile) || Logging_ObjectGeneration.ForceFile)
                 {
                     LogWrite($"Asteroid Belt Testing Iteration {validOrbitSearchIterations.ToString().PadLeft(5, '0')}:");
                     LogWrite($"SOIPE_RANGE: {SOIPE_RANGE.Floor()} ({SOIPE_RANGE.Floor() / MinMaxAU} AU)");
@@ -106,8 +106,8 @@ namespace Star_Simulation
                 for (int i = 0; i < AsteroidBeltsOrbitalHeights.Length; i++)
                 {
                     MinMax<double> AstBeltRadius = AsteroidBeltsOrbitalHeights[i];
-                    if (Logging && PlanetAsteroidBeltIterationLogging) ConsoleLog($"Asteroid Belt: AstBeltRadius: {AstBeltRadius.ToString()} ({(AstBeltRadius / MinMaxAU).ToString()} AU)");
-                    if (LoggingFile && ObjectGenerationPlanetAsteroidBeltIterationLoggingFile || ForceLoggingFile) LogWrite($"Asteroid Belt: AstBeltRadius: {AstBeltRadius.ToString()} ({(AstBeltRadius / MinMaxAU).ToString()} AU)");
+                    if (Logging_ObjectGeneration.Force || (Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.AsteroidBelt)) ConsoleLog($"Asteroid Belt: AstBeltRadius: {AstBeltRadius.ToString()} ({(AstBeltRadius / MinMaxAU).ToString()} AU)");
+                    if (Logging_ObjectGeneration.Force ||(Logging_ObjectGeneration.File && Logging_ObjectGeneration.PlacingTrysFile)) LogWrite($"Asteroid Belt: AstBeltRadius: {AstBeltRadius.ToString()} ({(AstBeltRadius / MinMaxAU).ToString()} AU)");
                     if (SOIPE_RANGE.Min >= AstBeltRadius.Min && SOIPE_RANGE.Max <= AstBeltRadius.Max) { validOrbit = false; break; }
                     else if (SOIAP_RANGE.Min >= AstBeltRadius.Min && SOIAP_RANGE.Max <= AstBeltRadius.Max) { validOrbit = false; break; }
                     else { validOrbit = true; }
@@ -139,7 +139,7 @@ namespace Star_Simulation
 
             planet.SurfaceTemperature = surfaceTemperature;
 
-            if (Logging && PlanetLogging)
+            if ((Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.Planet) || Logging_ObjectGeneration.Force)
             {
                 ConsoleLog($"Sun Watt:               {StarParent.Watt} W");
                 ConsoleLog($"Orbital Radius PE:      {Math.Round(orbitalRadiusPe)} m ({orbitalRadiusPe / AU} AU)");
@@ -154,7 +154,7 @@ namespace Star_Simulation
                 ConsoleLog($"Surface Temperature:    {surfaceTemperatureAverage} °K ({CelciusOffset + surfaceTemperatureAverage} °C)");
                 ConsoleLog($"Orbital Period:         {orbitalPeriod} s ({orbitalPeriod / Year} Years)");
             }
-            if (LoggingFile && ObjectGenerationPlanetLoggingFile || ForceLoggingFile)
+            if ((Logging_ObjectGeneration.File && Logging_ObjectGeneration.PlanetFile) || Logging_ObjectGeneration.ForceFile)
             {
                 LogWrite($"Sun Watt:               {StarParent.Watt} W");
                 LogWrite($"Orbital Radius PE:      {Math.Round(orbitalRadiusPe)} m ({orbitalRadiusPe / AU} AU)");
@@ -182,7 +182,7 @@ namespace Star_Simulation
 
             MyPlanet myPlanet = ReturnPlanetInformation(planet);
 
-            if (PlanetLoggingFile_JSON ) File.WriteAllText($"{PlanetLoggingFile_JSON_Folder}/{StarParent.Name}_(Planet){myPlanet.Name}.json", JsonSerializer.Serialize(myPlanet));
+            if (Logging_JSON.Planet || Logging_JSON.Force) LogWrite(JsonSerializer.Serialize(myPlanet), $"{Logging_JSON.Planet_FolderName}/{StarParent.Name}_(Planet)_{myPlanet.Name}.json", true, true);
 
             return myPlanet;
 

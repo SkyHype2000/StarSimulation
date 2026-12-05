@@ -55,7 +55,7 @@ namespace Star_Simulation
          * I also learned about ConcurrentQueue() and ich Love it, it is such a Useful Function.
          * 
          * At first I tried to just Manually removing each Log from a List<LogStruct> and this was of course
-         * a problem. So i asked Gemini for Help, and after a Quick "Research" he Explained me the Problem why
+         * "a problem". So i asked Gemini for Help, and after a Quick "Research" he Explained me the Problem why
          * File.AppendAllText Bad for Performance was etc. so with this new code it will only log every 50ms
          * and it will do it in a Separate Thread.
          * The Performance got Way better from aa VERY VERY Inconsistent 1 Second(No joke, sometimes it will
@@ -71,18 +71,18 @@ namespace Star_Simulation
         public static ConcurrentQueue<LogStruct> LogValues { get; private set; } = new ConcurrentQueue<LogStruct>();
         private static Thread LogWriteThread = new(() =>
         {
-            if (!Directory.Exists(LogFolderName)) Directory.CreateDirectory(LogFolderName);
+            if (!Directory.Exists(Logging_FolderName)) Directory.CreateDirectory(Logging_FolderName);
             while (RUNNING || LogValues.Count > 0)
             {
-                // Code from GitHub Copilot
+                // Code from GitHub Copilot & 25% Me
                 if (LogValues.TryDequeue(out LogStruct e))
                 {
                     try
                     {
-                        string file = e.path ?? $"{LogFolderName}/{LogFileName}";
+                        string file = e.path ?? $"{Logging_FolderName}/{Logging_FileName}";
                         string message = e.message ?? string.Empty;
 
-                        if (string.IsNullOrEmpty(file)) file = LogFileName;
+                        if (string.IsNullOrEmpty(file)) file = $"{Logging_FolderName}/{Logging_FileName}";
 
                         string? finalDir = Path.GetDirectoryName(file);
                         if (!string.IsNullOrEmpty(finalDir))
@@ -150,6 +150,6 @@ namespace Star_Simulation
         //}
         public static void LogWrite(string[] message) { LogWrite(string.Join('\n', message)); }
 
-        public static void LogWriteStart() { if (RUNNING && !LogWriteThread.IsAlive) LogWriteThread.Start(); if (!Directory.Exists(LogFolderName)) Directory.CreateDirectory(LogFolderName); }
+        public static void LogWriteStart() { if (RUNNING && !LogWriteThread.IsAlive) LogWriteThread.Start(); if (!Directory.Exists(Logging_FolderName)) Directory.CreateDirectory(Logging_FolderName); }
     }
 }

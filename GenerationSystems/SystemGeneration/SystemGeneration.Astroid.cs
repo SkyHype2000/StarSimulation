@@ -34,7 +34,7 @@ namespace Star_Simulation
             SeedRandom seed = new SeedRandom(id);
             string name = $"AST-{StarParent.Name}-{ObjectNumber}";
 
-            if (ForceLoggingFile) LogWrite($"Start Generating Asteroid {name} with {seed.pos}");
+            if (Logging_ObjectGeneration.AsteroidFile && Logging_ObjectGeneration.File) LogWrite($"Start Generating Asteroid {name} with {seed.pos}");
 
             double PeriapsisRadius = 0;
             double PeriapsisSpeed = 0;
@@ -71,7 +71,9 @@ namespace Star_Simulation
                     else { validOrbit = true; }
                 }
             }
-            if (ObjectGenerationPlacingTrysLoggingFile && LoggingFile) LogWrite($"It took {iterations} Trys to place the Asteroid.");
+
+            if (Logging_ObjectGeneration.PlacingTrys && Logging_ObjectGeneration.Asteroid && Logging_ObjectGeneration.Logging) LogWrite($"It took {iterations} Trys to place the Asteroid.");
+            if (Logging_ObjectGeneration.PlacingTrysFile && Logging_ObjectGeneration.AsteroidFile && Logging_ObjectGeneration.File) LogWrite($"It took {iterations} Trys to place the Asteroid.");
 
             double orbitalPeriod = OrbitalCalculation.OrbitalPeriod_WithApPe(PeriapsisSpeed, PeriapsisRadius, (double)StarParent.Mass);
 
@@ -106,8 +108,8 @@ namespace Star_Simulation
                 Seed = seed.seed
             };
 
-            if (Logging && AstroidLogging) ConsoleLog($"Generated Asteroid: {name}");
-            if (LoggingFile && ObjectGenerationAsteroidLoggingFile || ForceLoggingFile) LogWrite($"Generated Asteroid: {name}");
+            if (Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.Asteroid) ConsoleLog($"Generated Asteroid: {name}");
+            if (Logging_ObjectGeneration.File && Logging_ObjectGeneration.AsteroidFile) LogWrite($"Generated Asteroid: {name}");
 
             return astroid;
 
@@ -152,7 +154,7 @@ namespace Star_Simulation
                 Mass = mass
             };
 
-            if (Logging && AstroidBeltLogging)
+            if (Logging_ObjectGeneration.Logging && Logging_ObjectGeneration.AsteroidBelt)
             {
                 ConsoleLog($"Generating Asteroid Belt: {name} ({id}) of {Parent.Name} ({Parent.ID})");
                 ConsoleLog($"innerRadius:              {innerRadius} ({innerRadius / AU} AU)");
@@ -160,12 +162,12 @@ namespace Star_Simulation
                 ConsoleLog($"astroids:                 {astroids} ({asteroidDensity} Ast/m^3) total: {volume} m^3");
                 ConsoleLog($"mass:                     {mass} KG");
             }
-            if (Logging && ObjectGenerationAsteroidBeltLoggingFile || ForceLoggingFile)
+            if (Logging_ObjectGeneration.File && Logging_ObjectGeneration.AsteroidBeltFile)
             {
-                LogWrite($"Generating Asteroid Belt: {name} ({id}) of {Parent.Name} ({Parent.ID})");
                 LogWrite($"Generating Asteroid Belt: {name} ({id}) of {Parent.Name} ({Parent.ID})");
                 LogWrite($"innerRadius:              {innerRadius} ({innerRadius / AU} AU)");
                 LogWrite($"outerRadius:              {outerRadius} ({outerRadius / AU} AU)");
+                LogWrite($"astroids:                 {astroids} ({asteroidDensity} Ast/m^3) total: {volume} m^3");
                 LogWrite($"mass:                     {mass} KG");
             }
 

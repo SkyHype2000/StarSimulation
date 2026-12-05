@@ -54,7 +54,7 @@ namespace Star_Simulation
             public bool lockState = false;
             public uint num = 0u;
 
-            public SeedRandom(string seed = "new SeedRandom();")
+            public SeedRandom(string seed = "new SeedRandom(\"new SeedRandom(\"new SeedRandom();\");\");")
             {
                 this.seed = seed;
                 pos = $"";
@@ -166,7 +166,7 @@ namespace Star_Simulation
             /// <returns></returns>
             public bool NextBool<T>(T probability, T max) where T : INumber<T>
             {
-                if (LoggingFile && max < probability) LogWrite($"NextBool() probability is larger than maximum ({probability}/{max})");
+                if (max < probability) LogWrite($"NextBool() probability is larger than maximum ({probability}/{max})");
                 return Next<T>(max) < probability;
             }
 

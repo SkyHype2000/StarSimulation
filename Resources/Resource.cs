@@ -152,11 +152,16 @@ namespace Star_Simulation
         {
             /// <summary>How many are Present in PPM(Parts Per Million)<br/>
             /// At the End it will not be Important if the Value is PPM, because of BuildRealResources() in MyResourceList.</summary>
-            public required int Value { get; init; }
-            public required float Percent { get; init; }
             [JsonIgnore]
-            public IMyResource? Resource { get; init; }
-            public required string ResSymbol { get; init; }
+            public int Value { get; init; }
+            [JsonIgnore]
+            public float Percent { get; init; }
+            [JsonIgnore]
+            public IMyResource? Resource { get; set; }
+            [JsonIgnore]
+            public string ResSymbol { get; init; } = string.Empty;
+            [JsonInclude]
+            public string ResComp { get; init; } = string.Empty;
         }
 
         /// <summary>
@@ -184,8 +189,10 @@ namespace Star_Simulation
             {
                 RawResources = rawResources;
 
-                if (rawResources.Count == 0 && Logging && ResourceGeneration_Logging) ConsoleLog("MyResourceList was Generated without any Resource. This may cause so issues...");
-                if (rawResources.Count == 0 && (LoggingFile && ResourceGeneration_ResourceListLogging || ForceLoggingFile)) LogWrite("MyResourceList was Generated without any Resource. This may cause so issues...");
+                if (rawResources.Count == 0 && (Logging_ResourceGeneration.Logging || Logging_ResourceGeneration.Force))
+                    ConsoleLog("MyResourceList was Generated without any Resource. This may cause so issues...");
+                if (rawResources.Count == 0 && (Logging_ResourceGeneration.File || Logging_ResourceGeneration.ForceFile))
+                    LogWrite("MyResourceList was Generated without any Resource. This may cause so issues...");
                 if (rawResources.Count == 0) return;
 
                 try
@@ -205,13 +212,16 @@ namespace Star_Simulation
                             Value = (int)MathF.Round(p * 1_000_000.0f),
                             Percent = p,
                             ResSymbol = e.Resource.Symbol,
+                            ResComp = $"{e.Resource.Symbol}-{(int)MathF.Round(p * 1_000_000.0f)}",
                         });
                     });
 
                     AverageDensity = RealResources.Sum(e => e.Resource!.Density * e.Percent);
 
-                    if (ResourceGeneration_BuildResourceLogging && ResourceGeneration_Logging && Logging) ConsoleLog($"Build {RealResources.Count} Resources with an Average Density of {AverageDensity} kg/m^3");
-                    if (ResourceGeneration_BuildResourceLoggingFile && ResourceGeneration_LoggingFile) LogWrite($"Build {RealResources.Count} Resources with an Average Density of {AverageDensity} kg/m^3");
+                    if ((Logging_ResourceGeneration.BuildResource && Logging_ResourceGeneration.Logging) || Logging_ResourceGeneration.Force)
+                        ConsoleLog($"Build {RealResources.Count} Resources with an Average Density of {AverageDensity} kg/m^3");
+                    if ((Logging_ResourceGeneration.BuildResourceFile && Logging_ResourceGeneration.File) || Logging_ResourceGeneration.ForceFile)
+                        LogWrite($"Build {RealResources.Count} Resources with an Average Density of {AverageDensity} kg/m^3");
                 }
                 catch (Exception e)
                 {

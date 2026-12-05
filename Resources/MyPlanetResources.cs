@@ -44,16 +44,16 @@ namespace Star_Simulation
         {
             try
             {
-                if (Logging && ResourceGeneration_Logging) ConsoleLog($"Starting to Generate Planet Core RawResources");
-                if (LoggingFile && ResourceGeneration_LoggingFile || ForceLoggingFile) LogWrite($"Starting to Generate Planet Core RawResources; seedstate={seed.pos}");
+                if (Logging_ResourceGeneration.Force || (Logging_ResourceGeneration.Planet && Logging_ResourceGeneration.Logging)) ConsoleLog($"Starting to Generate Planet Core RawResources");
+                if (Logging_ResourceGeneration.ForceFile && (Logging_ResourceGeneration.PlanetFile && Logging_ResourceGeneration.File)) LogWrite($"Starting to Generate Planet Core RawResources; seedstate={seed.pos}");
                 MyResourceList core = GeneratePlanetCoreResources(seed);
 
-                if (Logging && ResourceGeneration_Logging) ConsoleLog($"Starting to Generate Planet Mantle RawResources");
-                if (LoggingFile && ResourceGeneration_LoggingFile || ForceLoggingFile) LogWrite($"Starting to Generate Planet Mantle RawResources; seedstate={seed.pos}");
+                if (Logging_ResourceGeneration.Force || (Logging_ResourceGeneration.Planet && Logging_ResourceGeneration.Logging)) ConsoleLog($"Starting to Generate Planet Mantle RawResources");
+                if (Logging_ResourceGeneration.ForceFile && (Logging_ResourceGeneration.PlanetFile && Logging_ResourceGeneration.File)) LogWrite($"Starting to Generate Planet Mantle RawResources; seedstate={seed.pos}");
                 MyResourceList mantle = GeneratePlanetMantleResources(seed);
 
-                if (Logging && ResourceGeneration_Logging) ConsoleLog($"Starting to Generate Planet Crust RawResources");
-                if (LoggingFile && ResourceGeneration_LoggingFile || ForceLoggingFile) LogWrite($"Starting to Generate Planet Crust RawResources; seedstate={seed.pos}");
+                if (Logging_ResourceGeneration.Force || (Logging_ResourceGeneration.Planet && Logging_ResourceGeneration.Logging)) ConsoleLog($"Starting to Generate Planet Crust RawResources");
+                if (Logging_ResourceGeneration.ForceFile && (Logging_ResourceGeneration.PlanetFile && Logging_ResourceGeneration.File)) LogWrite($"Starting to Generate Planet Crust RawResources; seedstate={seed.pos}");
                 MyResourceList crust = GeneratePlanetCrustResources(seed);
 
                 float crustSize = seed.Next<float>(70000, 20000);
@@ -84,16 +84,16 @@ namespace Star_Simulation
             ulong valueNi = valueFeNi / 2;
             ulong valueFeS = 1_000_000 - valueFeNi;
             MyResourceValue core_iron = new() { Value = valueFe, Resource = ResourceElement.Iron };
-            if (Logging && log && ResourceGeneration_Logging) ConsoleLog($"Generated Core Resource \"Iron\" with {core_iron.Value}ppm.");
-            if (logWrite && ResourceGeneration_LoggingFile || ForceLoggingFile) LogWrite($"Generated Core Resource \"Iron\" with {core_iron.Value}ppm.");
+            if (Logging_ResourceGeneration.Force || (log && Logging_ResourceGeneration.Logging)) ConsoleLog($"Generated Core Resource \"Iron\" with {core_iron.Value}ppm.");
+            if (Logging_ResourceGeneration.ForceFile || (logWrite && Logging_ResourceGeneration.File)) LogWrite($"Generated Core Resource \"Iron\" with {core_iron.Value}ppm.");
 
             MyResourceValue core_nickel = new() { Value = valueNi, Resource = ResourceElement.Nickel };
-            if (Logging && log && ResourceGeneration_Logging) ConsoleLog($"Generated Core Resource \"Nickel\" with {core_nickel.Value}ppm.");
-            if (logWrite && ResourceGeneration_LoggingFile || ForceLoggingFile) LogWrite($"Generated Core Resource \"Nickel\" with {core_nickel.Value}ppm.");
+            if (Logging_ResourceGeneration.Force || (log && Logging_ResourceGeneration.Logging)) ConsoleLog($"Generated Core Resource \"Nickel\" with {core_nickel.Value}ppm.");
+            if (Logging_ResourceGeneration.ForceFile || (logWrite && Logging_ResourceGeneration.File)) LogWrite($"Generated Core Resource \"Nickel\" with {core_nickel.Value}ppm.");
 
             MyResourceValue core_Ironsulfide = new() { Value = valueFeS, Resource = ResourceElement.FeS };
-            if (Logging && log && ResourceGeneration_Logging) ConsoleLog($"Generated Core Resource \"Ironsulfide\" with {core_Ironsulfide.Value}ppm.");
-            if (logWrite && ResourceGeneration_LoggingFile || ForceLoggingFile) LogWrite($"Generated Core Resource \"Ironsulfide\" with {core_Ironsulfide.Value}ppm.");
+            if (Logging_ResourceGeneration.Force || (log && Logging_ResourceGeneration.Logging)) ConsoleLog($"Generated Core Resource \"Ironsulfide\" with {core_Ironsulfide.Value}ppm.");
+            if (Logging_ResourceGeneration.ForceFile || (logWrite && Logging_ResourceGeneration.File)) LogWrite($"Generated Core Resource \"Ironsulfide\" with {core_Ironsulfide.Value}ppm.");
 
             //throw new NotImplementedException();
 
@@ -123,36 +123,36 @@ namespace Star_Simulation
             ulong valueTiO2 = o / 3;
 
             MyResourceValue mantle_SiO2 = new() { Value = valueSiO2, Resource = ResourceElement.SiO2 };
-            if (Logging && log && ResourceGeneration_Logging) ConsoleLog($"Generated Core Resource \"Silicon dioxide\" with {mantle_SiO2.Value}ppm.");
-            if (logWrite && ResourceGeneration_LoggingFile || ForceLoggingFile) LogWrite($"Generated Core Resource \"Silicon dioxide\" with {mantle_SiO2.Value}ppm.");
+            if (Logging_ResourceGeneration.Force || (log && Logging_ResourceGeneration.Logging)) ConsoleLog($"Generated Core Resource \"Silicon dioxide\" with {mantle_SiO2.Value}ppm.");
+            if (Logging_ResourceGeneration.ForceFile || (logWrite && Logging_ResourceGeneration.File)) LogWrite($"Generated Core Resource \"Silicon dioxide\" with {mantle_SiO2.Value}ppm.");
 
             MyResourceValue mantle_MgO = new() { Value = valueMgO, Resource = ResourceElement.MgO };
-            if (Logging && log && ResourceGeneration_Logging) ConsoleLog($"Generated Core Resource \"Magnesium oxide\" with {mantle_MgO.Value}ppm.");
-            if (logWrite && ResourceGeneration_LoggingFile || ForceLoggingFile) LogWrite($"Generated Core Resource \"Magnesium oxide\" with {mantle_MgO.Value}ppm.");
+            if (Logging_ResourceGeneration.Force || (log && Logging_ResourceGeneration.Logging)) ConsoleLog($"Generated Core Resource \"Magnesium oxide\" with {mantle_MgO.Value}ppm.");
+            if (Logging_ResourceGeneration.ForceFile || (logWrite && Logging_ResourceGeneration.File)) LogWrite($"Generated Core Resource \"Magnesium oxide\" with {mantle_MgO.Value}ppm.");
 
             MyResourceValue mantle_FeO = new() { Value = valueFeO, Resource = ResourceElement.FeO };
-            if (Logging && log && ResourceGeneration_Logging) ConsoleLog($"Generated Core Resource \"Iron(II) oxide\" with {mantle_FeO.Value}ppm.");
-            if (logWrite && ResourceGeneration_LoggingFile || ForceLoggingFile) LogWrite($"Generated Core Resource \"Iron(II) oxide\" with {mantle_FeO.Value}ppm.");
+            if (Logging_ResourceGeneration.Force || (log && Logging_ResourceGeneration.Logging)) ConsoleLog($"Generated Core Resource \"Iron(II) oxide\" with {mantle_FeO.Value}ppm.");
+            if (Logging_ResourceGeneration.ForceFile || (logWrite && Logging_ResourceGeneration.File)) LogWrite($"Generated Core Resource \"Iron(II) oxide\" with {mantle_FeO.Value}ppm.");
 
             MyResourceValue mantle_Al2O3 = new() { Value = valueAl2O3, Resource = ResourceElement.Al2O3 };
-            if (Logging && log && ResourceGeneration_Logging) ConsoleLog($"Generated Core Resource \"Aluminium oxide\" with {mantle_Al2O3.Value}ppm.");
-            if (logWrite && ResourceGeneration_LoggingFile || ForceLoggingFile) LogWrite($"Generated Core Resource \"Aluminium oxide\" with {mantle_Al2O3.Value}ppm.");
+            if (Logging_ResourceGeneration.Force || (log && Logging_ResourceGeneration.Logging)) ConsoleLog($"Generated Core Resource \"Aluminium oxide\" with {mantle_Al2O3.Value}ppm.");
+            if (Logging_ResourceGeneration.ForceFile || (logWrite && Logging_ResourceGeneration.File)) LogWrite($"Generated Core Resource \"Aluminium oxide\" with {mantle_Al2O3.Value}ppm.");
 
             MyResourceValue mantle_CaO = new() { Value = valueCaO, Resource = ResourceElement.CaO };
-            if (Logging && log && ResourceGeneration_Logging) ConsoleLog($"Generated Core Resource \"Calcium oxide\" with {mantle_CaO.Value}ppm.");
-            if (logWrite && ResourceGeneration_LoggingFile || ForceLoggingFile) LogWrite($"Generated Core Resource \"Calcium oxide\" with {mantle_CaO.Value}ppm.");
+            if (Logging_ResourceGeneration.Force || (log && Logging_ResourceGeneration.Logging)) ConsoleLog($"Generated Core Resource \"Calcium oxide\" with {mantle_CaO.Value}ppm.");
+            if (Logging_ResourceGeneration.ForceFile || (logWrite && Logging_ResourceGeneration.File)) LogWrite($"Generated Core Resource \"Calcium oxide\" with {mantle_CaO.Value}ppm.");
 
             MyResourceValue mantle_Na2O = new() { Value = valueNa2O, Resource = ResourceElement.Na2O };
-            if (Logging && log && ResourceGeneration_Logging) ConsoleLog($"Generated Core Resource \"Sodium dioxide\" with {mantle_Na2O.Value}ppm.");
-            if (logWrite && ResourceGeneration_LoggingFile || ForceLoggingFile) LogWrite($"Generated Core Resource \"Sodium dioxide\" with {mantle_Na2O.Value}ppm.");
+            if (Logging_ResourceGeneration.Force || (log && Logging_ResourceGeneration.Logging)) ConsoleLog($"Generated Core Resource \"Sodium dioxide\" with {mantle_Na2O.Value}ppm.");
+            if (Logging_ResourceGeneration.ForceFile || (logWrite && Logging_ResourceGeneration.File)) LogWrite($"Generated Core Resource \"Sodium dioxide\" with {mantle_Na2O.Value}ppm.");
 
             MyResourceValue mantle_Cr2O3 = new() { Value = valueCr2O3, Resource = ResourceElement.Cr2O3 };
-            if (Logging && log && ResourceGeneration_Logging) ConsoleLog($"Generated Core Resource \"Cromium(III) oxide\" with {mantle_Cr2O3.Value}ppm.");
-            if (logWrite && ResourceGeneration_LoggingFile || ForceLoggingFile) LogWrite($"Generated Core Resource \"Cromium(III) oxide\" with {mantle_Cr2O3.Value}ppm.");
+            if (Logging_ResourceGeneration.Force || (log && Logging_ResourceGeneration.Logging)) ConsoleLog($"Generated Core Resource \"Cromium(III) oxide\" with {mantle_Cr2O3.Value}ppm.");
+            if (Logging_ResourceGeneration.ForceFile || (logWrite && Logging_ResourceGeneration.File)) LogWrite($"Generated Core Resource \"Cromium(III) oxide\" with {mantle_Cr2O3.Value}ppm.");
 
             MyResourceValue mantle_TiO2 = new() { Value = valueTiO2, Resource = ResourceElement.TiO2 };
-            if (Logging && log && ResourceGeneration_Logging) ConsoleLog($"Generated Core Resource \"Titanium dioxide\" with {mantle_TiO2.Value}ppm.");
-            if (logWrite && ResourceGeneration_LoggingFile || ForceLoggingFile) LogWrite($"Generated Core Resource \"Titanium dioxide\" with {mantle_TiO2.Value}ppm.");
+            if (Logging_ResourceGeneration.Force || (log && Logging_ResourceGeneration.Logging)) ConsoleLog($"Generated Core Resource \"Titanium dioxide\" with {mantle_TiO2.Value}ppm.");
+            if (Logging_ResourceGeneration.ForceFile || (logWrite && Logging_ResourceGeneration.File)) LogWrite($"Generated Core Resource \"Titanium dioxide\" with {mantle_TiO2.Value}ppm.");
 
             //mantle.BuildRealResources();
 
@@ -189,36 +189,36 @@ namespace Star_Simulation
             //$"crust GeneratePlanetResource, seed={seed.pos}", log
 
             MyResourceValue crust_SiO2 = new() { Value = valueSiO2, Resource = ResourceElement.SiO2 };
-            if (Logging && log && ResourceGeneration_Logging) ConsoleLog($"Generated Crust Resource \"Silicon dioxide\" with {crust_SiO2.Value}ppm.");
-            if (logWrite && ResourceGeneration_LoggingFile || ForceLoggingFile) LogWrite($"Generated Crust Resource \"Silicon dioxide\" with {crust_SiO2.Value}ppm.");
+            if (Logging_ResourceGeneration.Force || (log && Logging_ResourceGeneration.Logging)) ConsoleLog($"Generated Crust Resource \"Silicon dioxide\" with {crust_SiO2.Value}ppm.");
+            if (Logging_ResourceGeneration.ForceFile || (logWrite && Logging_ResourceGeneration.File)) LogWrite($"Generated Crust Resource \"Silicon dioxide\" with {crust_SiO2.Value}ppm.");
 
             MyResourceValue crust_Al2O3 = new() { Value = valueAl2O3, Resource = ResourceElement.Al2O3 };
-            if (Logging && log && ResourceGeneration_Logging) ConsoleLog($"Generated Crust Resource \"Aluminium oxide\" with {crust_Al2O3.Value}ppm.");
-            if (logWrite && ResourceGeneration_LoggingFile || ForceLoggingFile) LogWrite($"Generated Crust Resource \"Aluminium oxide\" with {crust_Al2O3.Value}ppm.");
+            if (Logging_ResourceGeneration.Force || (log && Logging_ResourceGeneration.Logging)) ConsoleLog($"Generated Crust Resource \"Aluminium oxide\" with {crust_Al2O3.Value}ppm.");
+            if (Logging_ResourceGeneration.ForceFile || (logWrite && Logging_ResourceGeneration.File)) LogWrite($"Generated Crust Resource \"Aluminium oxide\" with {crust_Al2O3.Value}ppm.");
 
             MyResourceValue crust_CaO = new() { Value = valueCaO, Resource = ResourceElement.CaO };
-            if (Logging && log && ResourceGeneration_Logging) ConsoleLog($"Generated Crust Resource \"Calcium oxide\" with {crust_CaO.Value}ppm.");
-            if (logWrite && ResourceGeneration_LoggingFile || ForceLoggingFile) LogWrite($"Generated Crust Resource \"Calcium oxide\" with {crust_CaO.Value}ppm.");
+            if (Logging_ResourceGeneration.Force || (log && Logging_ResourceGeneration.Logging)) ConsoleLog($"Generated Crust Resource \"Calcium oxide\" with {crust_CaO.Value}ppm.");
+            if (Logging_ResourceGeneration.ForceFile || (logWrite && Logging_ResourceGeneration.File)) LogWrite($"Generated Crust Resource \"Calcium oxide\" with {crust_CaO.Value}ppm.");
 
             MyResourceValue crust_FeO = new() { Value = valueFeO, Resource = ResourceElement.FeO };
-            if (Logging && log && ResourceGeneration_Logging) ConsoleLog($"Generated Crust Resource \"Iron(II) oxide\" with {crust_FeO.Value}ppm.");
-            if (logWrite && ResourceGeneration_LoggingFile || ForceLoggingFile) LogWrite($"Generated Crust Resource \"Iron(II) oxide\" with {crust_FeO.Value}ppm.");
+            if (Logging_ResourceGeneration.Force || (log && Logging_ResourceGeneration.Logging)) ConsoleLog($"Generated Crust Resource \"Iron(II) oxide\" with {crust_FeO.Value}ppm.");
+            if (Logging_ResourceGeneration.ForceFile || (logWrite && Logging_ResourceGeneration.File)) LogWrite($"Generated Crust Resource \"Iron(II) oxide\" with {crust_FeO.Value}ppm.");
 
             MyResourceValue crust_Fe2O3 = new() { Value = valueFe2O3, Resource = ResourceElement.Fe2O3 };
-            if (Logging && log && ResourceGeneration_Logging) ConsoleLog($"Generated Crust Resource \"Iron(III) oxide\" with {crust_Fe2O3.Value}ppm.");
-            if (logWrite && ResourceGeneration_LoggingFile || ForceLoggingFile) LogWrite($"Generated Crust Resource \"Iron(III) oxide\" with {crust_Fe2O3.Value}ppm.");
+            if (Logging_ResourceGeneration.Force || (log && Logging_ResourceGeneration.Logging)) ConsoleLog($"Generated Crust Resource \"Iron(III) oxide\" with {crust_Fe2O3.Value}ppm.");
+            if (Logging_ResourceGeneration.ForceFile || (logWrite && Logging_ResourceGeneration.File)) LogWrite($"Generated Crust Resource \"Iron(III) oxide\" with {crust_Fe2O3.Value}ppm.");
 
             MyResourceValue crust_MgO = new() { Value = valueMgO, Resource = ResourceElement.MgO };
-            if (Logging && log && ResourceGeneration_Logging) ConsoleLog($"Generated Crust Resource \"Magnesium oxide\" with {crust_MgO.Value}ppm.");
-            if (logWrite && ResourceGeneration_LoggingFile || ForceLoggingFile) LogWrite($"Generated Crust Resource \"Magnesium oxide\" with {crust_MgO.Value}ppm.");
+            if (Logging_ResourceGeneration.Force || (log && Logging_ResourceGeneration.Logging)) ConsoleLog($"Generated Crust Resource \"Magnesium oxide\" with {crust_MgO.Value}ppm.");
+            if (Logging_ResourceGeneration.ForceFile || (logWrite && Logging_ResourceGeneration.File)) LogWrite($"Generated Crust Resource \"Magnesium oxide\" with {crust_MgO.Value}ppm.");
 
             MyResourceValue crust_Na2O = new() { Value = valueNa2O, Resource = ResourceElement.Na2O };
-            if (Logging && log && ResourceGeneration_Logging) ConsoleLog($"Generated Crust Resource \"Sodium dioxide\" with {crust_Na2O.Value}ppm.");
-            if (logWrite && ResourceGeneration_LoggingFile || ForceLoggingFile) LogWrite($"Generated Crust Resource \"Sodium dioxide\" with {crust_Na2O.Value}ppm.");
+            if (Logging_ResourceGeneration.Force || (log && Logging_ResourceGeneration.Logging)) ConsoleLog($"Generated Crust Resource \"Sodium dioxide\" with {crust_Na2O.Value}ppm.");
+            if (Logging_ResourceGeneration.ForceFile || (logWrite && Logging_ResourceGeneration.File)) LogWrite($"Generated Crust Resource \"Sodium dioxide\" with {crust_Na2O.Value}ppm.");
 
             MyResourceValue crust_K2O = new() { Value = valueNa2O, Resource = ResourceElement.Na2O };
-            if (Logging && log && ResourceGeneration_Logging) ConsoleLog($"Generated Crust Resource \"Potassium oxide\" with {crust_K2O.Value}ppm.");
-            if (logWrite && ResourceGeneration_LoggingFile || ForceLoggingFile) LogWrite($"Generated Crust Resource \"Potassium oxide\" with {crust_K2O.Value}ppm.");
+            if (Logging_ResourceGeneration.Force || (log && Logging_ResourceGeneration.Logging)) ConsoleLog($"Generated Crust Resource \"Potassium oxide\" with {crust_K2O.Value}ppm.");
+            if (Logging_ResourceGeneration.ForceFile || (logWrite && Logging_ResourceGeneration.File)) LogWrite($"Generated Crust Resource \"Potassium oxide\" with {crust_K2O.Value}ppm.");
 
             //crust.BuildRealResources();
 
